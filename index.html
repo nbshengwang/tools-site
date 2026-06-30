@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在线工具集 - 免费实用的开发工具</title>
+<meta name="description" content="免费在线工具：JSON格式化、Base64编解码、密码生成器、UUID生成、时间戳转换、Markdown预览等15+实用工具">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3652939793636263" crossorigin="anonymous"></script>
+</head>
+<body>
+<header>
+<div class="container header-inner">
+<h1>免费在线工具</h1>
+<p class="subtitle">开发者日常必备 · 完全免费 · 无需注册</p>
+</div>
+</header>
+
+<main class="container">
+<aside class="sidebar">
+<nav>
+<h3>文本工具</h3>
+<a href="#word-counter" class="nav-link" data-tool="word-counter">📊 字数统计</a>
+<a href="#case-converter" class="nav-link" data-tool="case-converter">🔤 大小写转换</a>
+<a href="#lorem-ipsum" class="nav-link" data-tool="lorem-ipsum">📝 Lorem Ipsum</a>
+<a href="#text-diff" class="nav-link" data-tool="text-diff">🔍 文本对比</a>
+</nav>
+<nav>
+<h3>编码工具</h3>
+<a href="#json-formatter" class="nav-link" data-tool="json-formatter">📋 JSON 格式化</a>
+<a href="#base64" class="nav-link" data-tool="base64">🔐 Base64 编解码</a>
+<a href="#url-encoder" class="nav-link" data-tool="url-encoder">🔗 URL 编解码</a>
+<a href="#html-minifier" class="nav-link" data-tool="html-minifier">⚡ HTML 压缩</a>
+</nav>
+<nav>
+<h3>开发者工具</h3>
+<a href="#uuid-generator" class="nav-link" data-tool="uuid-generator">🆔 UUID 生成</a>
+<a href="#timestamp" class="nav-link" data-tool="timestamp">⏰ 时间戳转换</a>
+<a href="#password-generator" class="nav-link" data-tool="password-generator">🔑 密码生成器</a>
+<a href="#color-converter" class="nav-link" data-tool="color-converter">🎨 颜色转换</a>
+<a href="#markdown-preview" class="nav-link" data-tool="markdown-preview">📄 Markdown 预览</a>
+<a href="#hash-generator" class="nav-link" data-tool="hash-generator">🔒 Hash 生成</a>
+<a href="#qr-generator" class="nav-link" data-tool="qr-generator">📱 QR 码生成</a>
+<a href="#regex-tester" class="nav-link" data-tool="regex-tester">🧪 正则测试</a>
+</nav>
+
+</aside>
+
+<section class="content">
+<div id="tool-container">
+<div class="welcome">
+<h2>选择一个工具开始使用</h2>
+<p>左侧列出了 15+ 个免费在线工具，点击即可使用。</p>
+<div class="quick-links">
+<a href="#json-formatter" class="quick-link" data-tool="json-formatter">JSON 格式化</a>
+<a href="#password-generator" class="quick-link" data-tool="password-generator">密码生成</a>
+<a href="#uuid-generator" class="quick-link" data-tool="uuid-generator">UUID 生成</a>
+<a href="#base64" class="quick-link" data-tool="base64">Base64</a>
+<a href="#timestamp" class="quick-link" data-tool="timestamp">时间戳</a>
+<a href="#qr-generator" class="quick-link" data-tool="qr-generator">QR 码</a>
+</div>
+</div>
+
+<div id="tool-word-counter" class="tool-panel">
+<h2>📊 字数统计</h2>
+<div class="tool-body">
+<textarea id="wc-input" placeholder="在此输入文本..." rows="10"></textarea>
+<div class="stats-grid">
+<div class="stat"><span class="stat-label">字符数</span><span id="wc-chars" class="stat-value">0</span></div>
+<div class="stat"><span class="stat-label">单词数</span><span id="wc-words" class="stat-value">0</span></div>
+<div class="stat"><span class="stat-label">行数</span><span id="wc-lines" class="stat-value">0</span></div>
+<div class="stat"><span class="stat-label">段落数</span><span id="wc-paragraphs" class="stat-value">0</span></div>
+<div class="stat"><span class="stat-label">中文字符</span><span id="wc-cjk" class="stat-value">0</span></div>
+<div class="stat"><span class="stat-label">数字</span><span id="wc-digits" class="stat-value">0</span></div>
+<div class="stat"><span class="stat-label">空格</span><span id="wc-spaces" class="stat-value">0</span></div>
+<div class="stat"><span class="stat-label">不含空格字符</span><span id="wc-nospaces" class="stat-value">0</span></div>
+</div>
+</div>
+</div>
+
+<div id="tool-case-converter" class="tool-panel">
+<h2>🔤 大小写转换</h2>
+<div class="tool-body">
+<textarea id="cc-input" placeholder="输入要转换的文本..." rows="6"></textarea>
+<div class="btn-group">
+<button class="btn" onclick="convertCase('upper')">全部大写</button>
+<button class="btn" onclick="convertCase('lower')">全部小写</button>
+<button class="btn" onclick="convertCase('title')">首字母大写</button>
+<button class="btn" onclick="convertCase('sentence')">句子首字母大写</button>
+<button class="btn" onclick="convertCase('camel')">驼峰命名</button>
+<button class="btn" onclick="convertCase('snake')">下划线命名</button>
+<button class="btn" onclick="convertCase('kebab')">连字符命名</button>
+</div>
+<textarea id="cc-output" placeholder="转换结果..." rows="6" readonly></textarea>
+<button class="btn btn-sm" onclick="copyResult('cc-output')">📋 复制结果</button>
+</div>
+</div>
+
+<div id="tool-lorem-ipsum" class="tool-panel">
+<h2>📝 Lorem Ipsum 生成器</h2>
+<div class="tool-body">
+<div class="form-row">
+<label>生成类型：</label>
+<select id="li-type"><option value="paragraphs">段落</option><option value="sentences">句子</option><option value="words">单词</option></select>
+<label>数量：</label>
+<input type="number" id="li-count" value="3" min="1" max="100">
+<button class="btn" onclick="generateLorem()">生成</button>
+</div>
+<textarea id="li-output" rows="10" readonly></textarea>
+<button class="btn btn-sm" onclick="copyResult('li-output')">📋 复制</button>
+</div>
+</div>
+
+<div id="tool-text-diff" class="tool-panel">
+<h2>🔍 文本对比</h2>
+<div class="tool-body">
+<div class="diff-container">
+<div><label>原始文本</label><textarea id="diff-a" rows="8" placeholder="原始版本..."></textarea></div>
+<div><label>新文本</label><textarea id="diff-b" rows="8" placeholder="修改后的版本..."></textarea></div>
+</div>
+<button class="btn" onclick="compareDiff()">对比</button>
+<div id="diff-output" class="diff-output"></div>
+</div>
+</div>
+
+<div id="tool-json-formatter" class="tool-panel">
+<h2>📋 JSON 格式化 / 校验</h2>
+<div class="tool-body">
+<textarea id="json-input" placeholder="粘贴 JSON 字符串..." rows="8"></textarea>
+<div class="btn-group">
+<button class="btn" onclick="formatJSON()">格式化</button>
+<button class="btn" onclick="compressJSON()">压缩</button>
+<button class="btn" onclick="validateJSON()">校验</button>
+</div>
+<textarea id="json-output" placeholder="结果..." rows="8" readonly></textarea>
+<div id="json-error" class="error-msg"></div>
+<button class="btn btn-sm" onclick="copyResult('json-output')">📋 复制结果</button>
+</div>
+</div>
+
+<div id="tool-base64" class="tool-panel">
+<h2>🔐 Base64 编解码</h2>
+<div class="tool-body">
+<textarea id="b64-input" placeholder="输入要编码/解码的文本..." rows="6"></textarea>
+<div class="btn-group">
+<button class="btn" onclick="base64Encode()">编码 →</button>
+<button class="btn" onclick="base64Decode()">← 解码</button>
+</div>
+<textarea id="b64-output" placeholder="结果..." rows="6" readonly></textarea>
+<button class="btn btn-sm" onclick="copyResult('b64-output')">📋 复制</button>
+</div>
+</div>
+
+<div id="tool-url-encoder" class="tool-panel">
+<h2>🔗 URL 编解码</h2>
+<div class="tool-body">
+<textarea id="url-input" placeholder="输入 URL 或文本..." rows="6"></textarea>
+<div class="btn-group">
+<button class="btn" onclick="urlEncode()">编码 →</button>
+<button class="btn" onclick="urlDecode()">← 解码</button>
+</div>
+<textarea id="url-output" placeholder="结果..." rows="6" readonly></textarea>
+<button class="btn btn-sm" onclick="copyResult('url-output')">📋 复制</button>
+</div>
+</div>
+
+<div id="tool-html-minifier" class="tool-panel">
+<h2>⚡ HTML 压缩</h2>
+<div class="tool-body">
+<textarea id="html-input" placeholder="粘贴 HTML 代码..." rows="8"></textarea>
+<div class="btn-group">
+<button class="btn" onclick="minifyHTML()">压缩</button>
+<button class="btn" onclick="beautifyHTML()">美化</button>
+</div>
+<textarea id="html-output" placeholder="结果..." rows="8" readonly></textarea>
+<div id="html-stats" class="stats-row"></div>
+<button class="btn btn-sm" onclick="copyResult('html-output')">📋 复制</button>
+</div>
+</div>
+
+<div id="tool-uuid-generator" class="tool-panel">
+<h2>🆔 UUID v4 生成器</h2>
+<div class="tool-body">
+<div class="form-row">
+<label>生成数量：</label>
+<input type="number" id="uuid-count" value="5" min="1" max="100">
+<button class="btn" onclick="generateUUIDs()">生成</button>
+</div>
+<textarea id="uuid-output" rows="10" readonly></textarea>
+<button class="btn btn-sm" onclick="copyResult('uuid-output')">📋 全部复制</button>
+</div>
+</div>
+
+<div id="tool-timestamp" class="tool-panel">
+<h2>⏰ 时间戳转换</h2>
+<div class="tool-body">
+<div class="form-row">
+<label>Unix 时间戳（秒）：</label>
+<input type="number" id="ts-unix" placeholder="例如：1700000000">
+<button class="btn" onclick="tsToDate()">→ 转日期</button>
+</div>
+<div class="form-row">
+<label>日期时间：</label>
+<input type="datetime-local" id="ts-datetime">
+<button class="btn" onclick="dateToTs()">→ 转时间戳</button>
+</div>
+<div id="ts-result" class="result-box"></div>
+</div>
+</div>
+
+<div id="tool-password-generator" class="tool-panel">
+<h2>🔑 密码生成器</h2>
+<div class="tool-body">
+<div class="form-row">
+<label>密码长度：</label>
+<input type="number" id="pg-length" value="16" min="4" max="128">
+</div>
+<div class="form-row">
+<label><input type="checkbox" id="pg-upper" checked> 大写字母 (A-Z)</label>
+<label><input type="checkbox" id="pg-lower" checked> 小写字母 (a-z)</label>
+<label><input type="checkbox" id="pg-digits" checked> 数字 (0-9)</label>
+<label><input type="checkbox" id="pg-symbols" checked> 特殊符号</label>
+</div>
+<div class="form-row">
+<label>生成数量：</label>
+<input type="number" id="pg-count" value="5" min="1" max="50">
+<button class="btn" onclick="generatePasswords()">生成</button>
+</div>
+<textarea id="pg-output" rows="8" readonly></textarea>
+<button class="btn btn-sm" onclick="copyResult('pg-output')">📋 复制全部</button>
+</div>
+</div>
+
+<div id="tool-color-converter" class="tool-panel">
+<h2>🎨 颜色转换</h2>
+<div class="tool-body">
+<div class="form-row">
+<label>输入颜色：</label>
+<input type="text" id="cc-color-input" placeholder="#FF0000 或 rgb(255,0,0) 或 hsl(0,100%,50%)">
+<button class="btn" onclick="convertColor()">转换</button>
+</div>
+<div id="cc-preview" class="color-preview"></div>
+<div id="cc-result" class="result-box"></div>
+</div>
+</div>
+
+<div id="tool-markdown-preview" class="tool-panel">
+<h2>📄 Markdown 实时预览</h2>
+<div class="tool-body">
+<div class="md-container">
+<div><label>Markdown 输入</label><textarea id="md-input" rows="15" placeholder="输入 Markdown..."># Hello World
+这是 **粗体** 和 *斜体* 文本。
+
+## 列表
+- 项目 1
+- 项目 2
+- 项目 3
+
+## 代码
+```js
+console.log("Hello");
+```</textarea></div>
+<div><label>预览</label><div id="md-preview" class="md-preview"></div></div>
+</div>
+</div>
+</div>
+
+<div id="tool-hash-generator" class="tool-panel">
+<h2>🔒 Hash 生成器</h2>
+<div class="tool-body">
+<textarea id="hash-input" placeholder="输入要生成 Hash 的文本..." rows="4"></textarea>
+<button class="btn" onclick="generateHash()">生成 Hash</button>
+<div id="hash-results" class="hash-results"></div>
+</div>
+</div>
+
+<div id="tool-qr-generator" class="tool-panel">
+<h2>📱 QR 码生成</h2>
+<div class="tool-body">
+<div class="form-row">
+<label>输入内容：</label>
+<input type="text" id="qr-input" placeholder="输入文本或 URL..." style="flex:1;">
+<button class="btn" onclick="generateQR()">生成 QR 码</button>
+</div>
+<div id="qr-output" class="qr-output"></div>
+</div>
+</div>
+
+<div id="tool-regex-tester" class="tool-panel">
+<h2>🧪 正则表达式测试</h2>
+<div class="tool-body">
+<div class="form-row">
+<label>正则：</label>
+<input type="text" id="regex-pattern" placeholder="例如：\d+">
+<label>修饰符：</label>
+<input type="text" id="regex-flags" value="gi" placeholder="gi" style="width:60px;">
+<button class="btn" onclick="testRegex()">测试</button>
+</div>
+<textarea id="regex-text" placeholder="输入要匹配的文本..." rows="8"></textarea>
+<div id="regex-results" class="regex-results"></div>
+</div>
+</div>
+
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-inner">
+<p>免费在线工具集 · 完全免费使用</p>
+<p class="footer-links">
+<a href="#">隐私政策</a> · <a href="#">联系我们</a>
+</p>
+</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
